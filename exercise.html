@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: rgb(222, 31, 31);
+        }
+
+        h1,
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tiêu đề phát sáng */
+        h1 {
+            color: #ffffff;
+            text-shadow: 0 0 12px #ffd93d, 0 0 28px #ff5e5e;
+            letter-spacing: 3px;
+        }
+
+        .content {
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        div {
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        .dot {
+            position: fixed;
+            top: -20px;
+            color: #ffffff;
+            pointer-events: none;
+            z-index: 0;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+
+            50% {
+                transform: translate3d(var(--drift), 52vh, 0);
+            }
+
+            100% {
+                transform: translate3d(0, 106vh, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Merry Christmas</h1>
+    <div>Ho!Ho!Ho!</div>
+    <script>
+        const soLuongCham = 60;
+
+        for (let i = 0; i < soLuongCham; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            dot.textContent = '❄';
+
+            const size = Math.random() * 8 + 8;
+            dot.style.fontSize = `${size}px`;
+            dot.style.lineHeight = '1';
+
+            dot.style.left = `${Math.random() * 100}vw`;
+            dot.style.opacity = Math.random() * 0.7 + 0.3;
+
+            // Rơi chậm: 8s → 22s, mỗi bông một tốc độ khác nhau
+            const duration = Math.random() * 14 + 8;
+            // Delay âm để vừa mở trang đã có bông tuyết ở khắp màn hình
+            const delay = -Math.random() * duration;
+            dot.style.animationDuration = `${duration}s`;
+            dot.style.animationDelay = `${delay}s`;
+
+            // Lắc nhẹ sang phải rồi về lại khi rơi
+            const drift = (Math.random() * 30 - 15).toFixed(1);
+            dot.style.setProperty('--drift', `${drift}px`);
+
+            document.body.appendChild(dot);
+        }
+    </script>
+</body>
+
+</html>
