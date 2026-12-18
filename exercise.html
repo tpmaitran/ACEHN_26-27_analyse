@@ -26,7 +26,6 @@
             z-index: 1;
         }
 
-        /* Tiêu đề phát sáng */
         h1 {
             color: #ffffff;
             text-shadow: 0 0 12px #ffd93d, 0 0 28px #ff5e5e;
@@ -71,7 +70,7 @@
 </head>
 
 <body>
-    <h1>Merry Christmas</h1>
+    <h1>🎄 Merry Christmas 🎄</h1>
     <div>Ho!Ho!Ho!</div>
     <script>
         const soLuongCham = 60;
@@ -88,14 +87,11 @@
             dot.style.left = `${Math.random() * 100}vw`;
             dot.style.opacity = Math.random() * 0.7 + 0.3;
 
-            // Rơi chậm: 8s → 22s, mỗi bông một tốc độ khác nhau
             const duration = Math.random() * 14 + 8;
-            // Delay âm để vừa mở trang đã có bông tuyết ở khắp màn hình
             const delay = -Math.random() * duration;
             dot.style.animationDuration = `${duration}s`;
             dot.style.animationDelay = `${delay}s`;
 
-            // Lắc nhẹ sang phải rồi về lại khi rơi
             const drift = (Math.random() * 30 - 15).toFixed(1);
             dot.style.setProperty('--drift', `${drift}px`);
 
